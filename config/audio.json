@@ -1,0 +1,10 @@
+{
+  "decodeSampleRate": 6000,
+  "pulseHz": 30,
+  "highpassHz": 45,
+  "lowpassHz": 180,
+  "backgroundSmoothing": 0.06,
+  "backgroundWeight": 0.8,
+  "referencePercentile": 0.97,
+  "envelopeDecay": 0.72
+}

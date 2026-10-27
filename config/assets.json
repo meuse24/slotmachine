@@ -1,0 +1,56 @@
+[
+  {
+    "file": "assets/background-bronx.webp",
+    "cache": "required"
+  },
+  {
+    "file": "assets/reload.wav",
+    "cache": "required"
+  },
+  {
+    "file": "assets/m24-mic-drop.wav",
+    "cache": "required"
+  },
+  {
+    "file": "assets/icon-180.png",
+    "cache": "required"
+  },
+  {
+    "file": "assets/icon-192.png",
+    "cache": "required"
+  },
+  {
+    "file": "assets/icon-512.png",
+    "cache": "required"
+  },
+  {
+    "file": "assets/logoFace.png",
+    "cache": "required"
+  },
+  {
+    "file": "assets/lucky-seven-song.mp3",
+    "cache": "optional",
+    "ranges": true
+  },
+  {
+    "file": "assets/lucky-seven-theme.mp3",
+    "cache": "optional",
+    "ranges": true
+  },
+  {
+    "file": "manifest.webmanifest",
+    "cache": "required"
+  },
+  {
+    "file": "pwa.js",
+    "cache": "required"
+  },
+  {
+    "file": "index.html",
+    "cache": "game"
+  },
+  {
+    "file": "service-worker.js",
+    "cache": false
+  }
+]

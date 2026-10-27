@@ -1,0 +1,28 @@
+{
+  "name": "lucky-seven-deluxe",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Development and release tools for Lucky Seven",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "assemble": "node scripts/assemble-source.mjs",
+    "check:generated": "node scripts/assemble-source.mjs --check",
+    "prestart": "node scripts/assemble-source.mjs",
+    "start": "node scripts/serve.cjs",
+    "build": "node scripts/build-release.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "test": "node scripts/test.mjs all",
+    "test:all": "node scripts/test.mjs all",
+    "test:unit": "node scripts/test.mjs unit",
+    "test:game": "node scripts/test.mjs game",
+    "test:pwa": "node scripts/test.mjs pwa",
+    "test:release": "node scripts/test.mjs release"
+  },
+  "devDependencies": {
+    "csso": "5.0.5",
+    "html-minifier-terser": "7.2.0",
+    "playwright": "1.62.1",
+    "terser": "5.51.2"
+  }
+}

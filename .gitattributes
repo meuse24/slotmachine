@@ -1,0 +1,12 @@
+# Keep assembled files and source hashes identical on Windows and Linux.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp3 binary
+*.wav binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.xcf binary

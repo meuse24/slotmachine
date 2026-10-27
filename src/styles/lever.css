@@ -1,0 +1,230 @@
+/* ---------- Lever ---------- */
+.lever-wrap {
+  grid-area:lever;
+  position:relative;
+  align-self:start;
+  width:calc(78px*var(--k));
+  height:calc(400px*var(--k))
+}
+
+.lever {
+  position:absolute;
+  left:0;
+  top:0;
+  width:78px;
+  height:400px;
+  transform:scale(var(--k));
+  transform-origin:0 0;
+  touch-action:none
+}
+
+.lever-mount {
+  position:absolute;
+  left:0;
+  top:160px;
+  width:56px;
+  height:76px;
+  border-radius:0 18px 18px 0;
+  background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px),linear-gradient(100deg,#0a0b0e,#393b40 38%,#101115 75%);
+  box-shadow:0 6px 14px #000b,inset 0 0 0 2px #997039,inset 0 0 0 4px #101115
+}
+
+.lever-mount::before {
+  content:"";
+  position:absolute;
+  left:8px;
+  top:8px;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#e0b75d;
+  box-shadow:34px 0 #bd934b,0 56px #bd934b,34px 56px #e0b75d
+}
+
+.lever-mount::after {
+  content:"";
+  position:absolute;
+  left:28px;
+  top:38px;
+  width:26px;
+  height:26px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,#101115 0 28%,#8d632d 30% 36%,#ffdf8a 40%,#77521f 60%,#17171c 64%);
+  box-shadow:0 0 0 3px #08090c,inset 0 0 0 1px #ddbc71
+}
+
+.lever-mount span {
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:7px;
+  text-align:center;
+  color:#c9a665;
+  font:7px/1 Bungee,Impact,sans-serif;
+  letter-spacing:.12em
+}
+
+.lever-rod {
+  position:absolute;
+  left:23px;
+  width:11px;
+  border-radius:6px;
+  background:linear-gradient(90deg,#392b16,#c59a49 23%,#ffe4a1 42%,#957038 62%,#332715 82%,#090a0d);
+  box-shadow:1px 0 0 #050508,0 0 6px #000a;
+  z-index:2
+}
+
+.lever-knob {
+  position:absolute;
+  left:28px;
+  top:0;
+  width:52px;
+  height:70px;
+  border-radius:24px;
+  cursor:grab;
+  z-index:3;
+  filter:drop-shadow(2px 5px 4px #000b);
+  touch-action:none
+}
+
+.lever-knob::before {
+  content:"";
+  position:absolute;
+  z-index:2;
+  left:4px;
+  right:4px;
+  top:0;
+  height:45px;
+  border-radius:48% 48% 38% 38%;
+  border:2px solid #d4a650;
+  background:linear-gradient(110deg,#fff0aa77,transparent 40%,#0009),repeating-linear-gradient(0deg,transparent 0 3px,#080a0d 3px 5px),repeating-linear-gradient(90deg,#bd9142 0 2px,#25231f 2px 4px);
+  box-shadow:inset 2px 1px 3px #fff2bd99,inset -4px -4px 6px #000a,0 2px 0 #060709
+}
+
+.lever-knob::after {
+  content:"";
+  position:absolute;
+  left:16px;
+  right:16px;
+  top:39px;
+  bottom:0;
+  border-radius:3px 3px 8px 8px;
+  background:linear-gradient(90deg,#08090b,#3b3a37 40%,#101115 76%),#111;
+  border-bottom:3px solid #c89d4c;
+  box-shadow:inset 1px 0 #8a6a37,inset -1px 0 #71512a
+}
+
+.mic-band {
+  position:absolute;
+  z-index:3;
+  left:8px;
+  right:8px;
+  top:35px;
+  height:9px;
+  border-radius:3px;
+  background:linear-gradient(#ffe6a5,#bb8740 60%,#705024);
+  box-shadow:0 1px 2px #000
+}
+
+.mic-tag {
+  position:absolute;
+  z-index:3;
+  top:50px;
+  left:0;
+  right:0;
+  text-align:center;
+  font:8px/1 Bungee,Impact,sans-serif;
+  color:#fff;
+  letter-spacing:-.03em;
+  pointer-events:none
+}
+
+.mic-tag b {
+  font-weight:400;
+  color:#e67842
+}
+
+.lever-knob:active {
+  cursor:grabbing
+}
+
+.lever-knob:active::before {
+  border-color:#ffe8a2;
+  box-shadow:inset 2px 1px 3px #fff2bd99,inset -4px -4px 6px #000a,0 0 12px #ffc95166
+}
+
+.lever-knob:focus-visible {
+  outline:2px solid #ffe1a0;
+  outline-offset:5px
+}
+
+.credit-overlay {
+  position:absolute;
+  inset:var(--wp);
+  z-index:6;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:16px;
+  border-radius:calc(var(--u)*.8);
+  background:radial-gradient(ellipse,#221b13f5,#08090df0);
+  box-shadow:inset 0 0 0 1px #d5ad654d;
+  text-align:center
+}
+
+.credit-overlay[hidden] {
+  display:none
+}
+
+.credit-overlay h2 {
+  margin:0;
+  color:#f4e7c6;
+  font:clamp(18px,3.7vmin,36px)/1.1 Bungee,Impact,sans-serif;
+  text-shadow:0 2px 0 #000
+}
+
+.credit-overlay p {
+  margin:0;
+  color:#cabda7;
+  font-size:clamp(10px,1.5vmin,14px)
+}
+
+.credit-actions {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  max-width:100%
+}
+
+#creditOverlay .btn {
+  flex:0 0 auto;
+  width:auto;
+  min-width:max-content;
+  min-height:48px;
+  height:auto;
+  padding:10px 16px;
+  font-size:clamp(12px,2.1vmin,20px);
+  letter-spacing:.02em;
+  white-space:nowrap
+}
+
+@media(orientation:landscape) and (max-height:420px) {
+  .credit-overlay {
+    gap:5px;
+    padding:5px
+  }
+  .credit-overlay h2 {
+    font-size:13px
+  }
+  .credit-overlay p {
+    display:none
+  }
+  #creditOverlay .btn {
+    min-height:38px;
+    padding:7px 12px;
+    font-size:11px
+  }
+}

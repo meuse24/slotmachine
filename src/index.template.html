@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucky Seven</title>
+<meta name="application-version" content="{{BUILD_VERSION}}">
+<meta name="theme-color" content="#0b0c10">
+<meta name="application-name" content="Lucky Seven">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lucky Seven">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+// Installation belongs to hosted mode; opening index.html directly still works.
+if(/^https?:$/.test(location.protocol)&&window.isSecureContext){
+  for(const attrs of [
+    {rel:'manifest',href:'manifest.webmanifest'},
+    {rel:'icon',type:'image/png',sizes:'192x192',href:'assets/icon-192.png'},
+    {rel:'apple-touch-icon',sizes:'180x180',href:'assets/icon-180.png'}
+  ]){const link=document.createElement('link');Object.assign(link,attrs);document.head.append(link);}
+  const script=document.createElement('script');script.src='pwa.js';document.head.append(script);
+}
+</script>
+<style>
+{{FONTS}}
+{{STYLES}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="console" id="console">
+    <i class="case-screw tl" aria-hidden="true"></i><i class="case-screw tr" aria-hidden="true"></i><i class="case-screw bl" aria-hidden="true"></i><i class="case-screw br" aria-hidden="true"></i>
+    <div class="meters">
+      <div class="meter"><label>CREDITS</label><output id="mCredits">0</output></div>
+      <div class="meter"><label id="betLabel">BET</label><output id="mBet">0</output></div>
+      <div class="meter win"><label id="winLabel">WIN</label><output id="mWin">0</output></div>
+    </div>
+    <div class="msg" id="msg">Pull the lever or press DROP IT</div>
+    <div class="controls" id="controls">
+      <button class="btn blue" id="bInfo" title="Paytable">INFO</button>
+      <button class="btn" id="bSound" title="Sound effects on/off">🔊</button>
+      <button class="btn amber" id="bBetDown" title="Lower bet">BET −</button>
+      <button class="btn amber" id="bBetUp" title="Raise bet">BET +</button>
+      <button class="btn spin" id="bSpin" aria-label="Drop it — spin reels" title="Spin reels (Space)"><span class="spin-label">DROP IT</span><span class="spin-hint" aria-hidden="true">SPIN</span></button>
+      <button class="btn amber" id="bMax" title="Max bet">MAX</button>
+      <button class="btn" id="bAuto" title="Auto play">AUTO</button>
+      <button class="btn" id="bTurbo" title="Fast spin">TURBO</button>
+      <button class="btn red" id="bPower" title="Exit game">OFF</button>
+    </div>
+  </div>
+  <div class="cabinet" id="cabinet">
+    <i class="case-screw tl" aria-hidden="true"></i><i class="case-screw tr" aria-hidden="true"></i><i class="case-screw bl" aria-hidden="true"></i><i class="case-screw br" aria-hidden="true"></i>
+    <span class="case-sticker" aria-hidden="true">777</span>
+      <div class="m24-crest" role="img" aria-label="M24 – Kopf-Silhouette"><img src="assets/logoFace.png" alt=""><span class="crest-star left" aria-hidden="true">✦</span><span class="crest-star right" aria-hidden="true">✦</span><span class="crest-name" aria-hidden="true">M<span class="crest-number">24</span></span></div>
+    <div class="marquee">
+      <div class="street-haze" aria-hidden="true"></div>
+      <svg class="street-lines" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="red-tag" d="M12 40 24 12 198 12 212 7 306 7M7 55 16 32M14 108 103 108 116 103 240 103M803 12 963 12 984 32"/>
+        <path class="gold-tag" d="M692 16 844 16M982 54 990 74 980 109 824 109 811 114 708 114M18 81 12 99 69 99"/>
+        <path class="scuff" d="m32 19 52 0m-38 6 81 0m-90 6 25 0m870 65 39 0m-78 5 62 0m-106-83 38 0M4 69l25-8m-14 7 14-2m940-6 24-9"/>
+      </svg>
+      <div class="street-sparks" aria-hidden="true">
+        <i style="--x:8%;--y:85%;--delay:-.4s"></i><i style="--x:18%;--y:68%;--delay:-2.1s"></i>
+        <i style="--x:31%;--y:92%;--delay:-4.2s"></i><i style="--x:74%;--y:82%;--delay:-1.2s"></i>
+        <i style="--x:87%;--y:68%;--delay:-3.3s"></i><i style="--x:95%;--y:90%;--delay:-4.8s"></i>
+      </div>
+      <div class="title" role="img" aria-label="Lucky Seven"><svg class="title-wordmark" viewBox="0 0 1000 160" aria-hidden="true" focusable="false"><g transform="translate(12 0) skewX(-7)"><text class="title-depth" x="500" y="119" text-anchor="middle" textLength="876" lengthAdjust="spacingAndGlyphs">LUCKY SEVEN</text><text class="title-face" x="500" y="110" text-anchor="middle" textLength="876" lengthAdjust="spacingAndGlyphs">LUCKY SEVEN</text><path class="title-scars" d="m169 67 28-3m408 27 38-4m191-34 25-3"/></g><path class="title-rule" d="M93 144h328m158 0h328"/><path class="title-mark" d="m500 137 8 7-8 7-8-7z"/></svg></div>
+    </div>
+    <div class="window" id="window">
+      <canvas id="reels"></canvas>
+      <section class="credit-overlay" id="creditOverlay" role="group" aria-labelledby="creditTitle" hidden>
+        <h2 id="creditTitle">RELOAD CREDITS</h2><p>Add credits or cash out.</p>
+        <div class="credit-actions"><button class="btn amber" id="bRefill">ADD CREDITS</button><button class="btn red" id="bCreditOff">OFF</button></div>
+      </section>
+      <div class="glass"></div>
+      <div class="arrow l"></div><div class="arrow r"></div>
+      <div class="block-rings" aria-hidden="true"><i></i><i></i></div>
+      <div class="block-status" id="blockStatus" hidden>BLOCK PARTY · WINS ×2</div>
+      <svg class="street-spray" id="streetSpray" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><rect x="4" y="4" width="992" height="592" rx="16" pathLength="1"/></svg>
+      <div class="street-tag" id="streetTag" hidden aria-hidden="true"></div>
+      <div class="banner" id="banner"><div class="b-kicker" id="bKicker"></div><div class="b-title" id="bTitle"></div><div class="b-amount" id="bAmount"></div>
+        <svg class="drop-mic" viewBox="0 0 70 200" aria-hidden="true"><defs><linearGradient id="micGold"><stop stop-color="#725023"/><stop offset=".45" stop-color="#fff0b4"/><stop offset="1" stop-color="#b17b2f"/></linearGradient><pattern id="micMesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h6M0 0v6" stroke="#17120c" stroke-width="2"/></pattern></defs><rect x="13" y="4" width="44" height="69" rx="22" fill="url(#micGold)"/><rect x="13" y="4" width="44" height="69" rx="22" fill="url(#micMesh)"/><path d="M18 67h34l-7 117q-10 12-20 0z" fill="#141419" stroke="#a87c3b" stroke-width="2"/><path d="M18 70h34v10H18z" fill="url(#micGold)"/><text x="35" y="111" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="13" fill="#fff">M<tspan fill="#e67842">24</tspan></text><path d="M35 190q-22 17-27 3" fill="none" stroke="#242228" stroke-width="5"/></svg>
+      </div>
+      <div class="win-detail" id="winDetail" hidden><div class="win-caption" id="winCaption"></div><div class="win-award"><span class="chain-medallion" id="chainMedallion" hidden></span><output id="lineAmount" aria-label="Winning line amount"></output></div></div>
+    </div>
+    <div class="tray"></div>
+  </div>
+  <div class="lever-wrap" id="leverWrap">
+    <div class="lever" id="lever">
+      <div class="lever-mount"><span aria-hidden="true">PULL</span></div>
+      <div class="lever-rod" id="leverRod"></div>
+      <div class="lever-knob" id="leverKnob" role="button" tabindex="0" aria-label="Pull the microphone to spin" title="Pull or tap to spin"><span class="mic-band" aria-hidden="true"></span><span class="mic-tag" aria-hidden="true">M<b>24</b></span></div>
+    </div>
+  </div>
+</div>
+<div class="screen" id="intro">
+  <button class="install-app" id="install-app" type="button" hidden>↓ Install app</button>
+  <div class="screen-inner">
+    <div class="intro-titleblock"><div class="title" role="img" aria-label="Lucky Seven"><svg class="title-wordmark" viewBox="0 0 1000 160" aria-hidden="true" focusable="false"><g transform="translate(12 0) skewX(-7)"><text class="title-depth" x="500" y="119" text-anchor="middle" textLength="876" lengthAdjust="spacingAndGlyphs">LUCKY SEVEN</text><text class="title-face" x="500" y="110" text-anchor="middle" textLength="876" lengthAdjust="spacingAndGlyphs">LUCKY SEVEN</text><path class="title-scars" d="m169 67 28-3m408 27 38-4m191-34 25-3"/></g><path class="title-rule" d="M93 144h328m158 0h328"/><path class="title-mark" d="m500 137 8 7-8 7-8-7z"/></svg></div><p class="bronx-subtitle">BRONX STYLE</p></div>
+    <div class="intro-symbols" id="introSyms"></div>
+    <button class="load" id="bLoad">LOAD CREDITS</button>
+    <p class="hint" id="introHint">Tap to start · Sound on · Full screen</p>
+    <p class="fine">Play money only. No real gambling.</p>
+    <p class="creator-credit"><span>MADE BY</span> <strong>M<span class="credit-24">24</span> GMEU</strong></p>
+    <aside class="pwa-card" id="install-nudge" aria-label="Install Lucky Seven" hidden>
+      <p><strong>Play Lucky Seven as an app</strong>Full screen. Ready offline.</p>
+      <button id="install-yes" type="button">Install</button><button id="install-later" type="button">Not now</button>
+    </aside>
+    <aside class="pwa-card" id="update-notice" aria-label="Game update" hidden>
+      <p id="update-message">A new version is ready.</p>
+      <button id="update-yes" type="button">Update now</button><button id="update-later" type="button">Later</button>
+    </aside>
+  </div>
+</div>
+<div class="screen hidden" id="outro">
+  <div class="screen-inner">
+    <div class="neon">GAME OVER</div>
+    <div class="outro-line">THANKS FOR PLAYING!</div>
+    <div class="outro-stats"><div><label>CASHED OUT</label><output id="oCredits">0</output></div><div><label>THIS GAME</label><output id="oSession">0</output></div></div>
+    <button class="load" id="bAgain">PLAY AGAIN</button>
+  </div>
+</div>
+<canvas id="fx"></canvas>
+<dialog id="install-help" aria-labelledby="install-title">
+  <h2 id="install-title">Install Lucky Seven</h2>
+  <p id="install-instructions"></p>
+  <button id="install-close" type="button">Close</button>
+</dialog>
+
+<dialog id="info">
+  <button class="btn close" id="bClose">✕</button>
+  <h2>PAYTABLE</h2>
+  <p>Wins in credits for your current line bet. Wins pay from left to right on 10 lines. <b>WILD</b> can be any symbol, but not BONUS. Only the best win on each line counts.</p>
+  <div class="pay" id="payTable"></div>
+  <h3>BONUS</h3>
+  <p id="scatterInfo"></p>
+  <h3>WIN LINES</h3>
+  <div class="lines" id="linesTable"></div>
+  <p style="margin-top:16px;color:#999">Play money only. No real gambling. Space = spin / stop. Arrow keys = bet.</p>
+</dialog>
+
+<script>
+{{GAME_SCRIPT}}
+</script>
+</body>
+</html>

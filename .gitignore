@@ -1,0 +1,14 @@
+/node_modules/
+/output/
+/release/
+/progress.md
+/ftp.txt
+.env
+.env.*
+!.env.example
+/assets/source/
+/assets/digits/
+/assets/rap-symbols/
+/bilder/
+/*.wav
+/*.xcf

@@ -1,0 +1,4 @@
+https://example.com/apps/slotmachine/
+server: ftp.example.com
+username: YOUR_FTPS_USERNAME
+password: YOUR_FTPS_PASSWORD

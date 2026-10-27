@@ -1,0 +1,167 @@
+[
+  {
+    "symbol": "SNEAKER",
+    "transparent": true,
+    "source": "assets/source/bilder/sneaker.png",
+    "sha256": "7311bd0e263f844d03f40fec0570c6c11bd625ae2ed0a3b928be6c998fe0abfd",
+    "output": "assets/user-artwork/sneaker.webp",
+    "width": 512,
+    "height": 512,
+    "crop": [
+      432,
+      60,
+      1243,
+      1965
+    ]
+  },
+  {
+    "symbol": "CASH",
+    "transparent": true,
+    "source": "assets/source/bilder/cash.png",
+    "sha256": "185451997fcb6e95b3160c5e1f41586b90192d0e403032a04c4e91db55394d2c",
+    "output": "assets/user-artwork/cash.webp",
+    "width": 512,
+    "height": 512,
+    "crop": [
+      26,
+      77,
+      1987,
+      1891
+    ]
+  },
+  {
+    "symbol": "GUN",
+    "transparent": true,
+    "source": "assets/source/bilder/gun.png",
+    "sha256": "eb6032191a05b0a2b2ac83ff270544be9f699e0abe2d3e60c731711ab3bc5a3f",
+    "output": "assets/user-artwork/gun.webp",
+    "width": 512,
+    "height": 512,
+    "crop": [
+      41,
+      358,
+      1952,
+      1676
+    ]
+  },
+  {
+    "symbol": "RING",
+    "transparent": true,
+    "source": "assets/source/bilder/ring.png",
+    "sha256": "35757b1f8811b917c5c438281821431e209f4344f7308668644b4250b8bf9f87",
+    "output": "assets/user-artwork/ring.webp",
+    "width": 512,
+    "height": 512,
+    "crop": [
+      106,
+      262,
+      1845,
+      1505
+    ]
+  },
+  {
+    "symbol": "DOLLAR",
+    "transparent": true,
+    "source": "assets/source/bilder/dollarzeichen.png",
+    "sha256": "ee90bc059534813f6c7409a813f12ea99ae904c50e74ca02d8aa8fa3e5b4d729",
+    "output": "assets/user-artwork/dollar.webp",
+    "width": 512,
+    "height": 512,
+    "crop": [
+      105,
+      118,
+      1834,
+      1839
+    ]
+  },
+  {
+    "symbol": "BAR",
+    "transparent": true,
+    "source": "assets/source/bilder/bar.png",
+    "sha256": "a5cea679b5507048b644d32db19685106d925544889ed7d2888f14c365c360c5",
+    "output": "assets/user-artwork/bar.webp",
+    "width": 512,
+    "height": 512,
+    "crop": [
+      46,
+      261,
+      1968,
+      1467
+    ]
+  },
+  {
+    "symbol": "DIAMOND",
+    "transparent": true,
+    "source": "assets/source/bilder/diamant.png",
+    "sha256": "187cf0dbf7dcb8f07e0025b95092e0df804ea0201d24fc2b419afc1454dc7a4e",
+    "output": "assets/user-artwork/diamond.webp",
+    "width": 512,
+    "height": 512,
+    "crop": [
+      61,
+      175,
+      1913,
+      1743
+    ]
+  },
+  {
+    "symbol": "SEVEN",
+    "transparent": true,
+    "source": "assets/source/bilder/sieben.png",
+    "sha256": "a6ededeccb9c4e418ede320d5d947f7ae5b43ea1a10ecb343ee48aa1fb36b422",
+    "output": "assets/user-artwork/seven.webp",
+    "width": 512,
+    "height": 512,
+    "crop": [
+      200,
+      119,
+      1644,
+      1825
+    ]
+  },
+  {
+    "symbol": "WILD",
+    "transparent": true,
+    "source": "assets/source/bilder/wild.png",
+    "sha256": "f3534d5de95dd69d8d8964fe2d4c062207a8a44df160d434a27313c611fb70f7",
+    "output": "assets/user-artwork/wild.webp",
+    "width": 512,
+    "height": 512,
+    "crop": [
+      0,
+      108,
+      2035,
+      1741
+    ]
+  },
+  {
+    "symbol": "SCATTER",
+    "transparent": true,
+    "source": "assets/source/bilder/bonus.png",
+    "sha256": "f2330f954b44e97c24983e928dae1e6dfdec8e089abecbc868606d2d8f0bb665",
+    "output": "assets/user-artwork/scatter.webp",
+    "width": 512,
+    "height": 512,
+    "crop": [
+      54,
+      190,
+      1931,
+      1459
+    ]
+  },
+  {
+    "symbol": "TITLE",
+    "transparent": true,
+    "source": "assets/source/bilder/lucky_seven_titel.png",
+    "sha256": "6ebaeb2cf3e56227e90fd81ac0f4bc33ac5f8e1715dad1a58aaaf5708bf45825",
+    "output": "assets/user-artwork/title.webp",
+    "width": 1400,
+    "height": 208,
+    "crop": [
+      0,
+      63,
+      4000,
+      593
+    ]
+  }
+]
